@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UCV RECICLAJE — Resultados y Gráficos</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; background:#f9fafb; color:#1f2937; margin:0; }
+    .container { max-width: 900px; margin: 0 auto; padding: 24px; }
+    .card { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:16px; margin-bottom:16px; }
+    h1 { font-size:28px; margin:0 0 8px; }
+    h2 { font-size:22px; margin:24px 0 12px; }
+    p { margin:8px 0; color:#6b7280; }
+    .grid { display:grid; grid-template-columns: 1fr; gap:16px; }
+    .img { width:100%; height:auto; background:#fff; border:1px solid #e5e7eb; border-radius:8px; }
+    .kpis { list-style:none; padding-left:0; margin:8px 0; }
+    .kpis li { margin:6px 0; }
+    .footer { text-align:center; color:#6b7280; margin-top:24px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>UCV RECICLAJE — Resultados y Gráficos</h1>
+      <p>Reporte ejecutivo con evidencias visuales de uso y puntos.</p>
+    </div>
+
+    <div class="card">
+      <h2>Actividades por Material — Antes (local, sin sincronizar)</h2>
+      <img class="img" src="./charts/antes_actividades_por_material.svg" alt="Actividades por material (antes)" />
+    </div>
+
+    <div class="card">
+      <h2>Actividades por Material — Después (sincronizado en Supabase)</h2>
+      <img class="img" src="./charts/despues_actividades_por_material.svg" alt="Actividades por material (después)" />
+    </div>
+
+    <div class="card">
+      <h2>Puntos por Día (Últimos 7) — Antes</h2>
+      <img class="img" src="./charts/antes_puntos_por_dia.svg" alt="Puntos por día (antes)" />
+    </div>
+
+    <div class="card">
+      <h2>Puntos por Día (Últimos 7) — Después</h2>
+      <img class="img" src="./charts/despues_puntos_por_dia.svg" alt="Puntos por día (después)" />
+    </div>
+
+    <div class="card">
+      <h2>KPIs del Periodo</h2>
+      <ul class="kpis">
+        <li>Usuario del reporte: tester@ucv.edu</li>
+        <li>Total de actividades: consultar gráfico “Actividades por material (después)”</li>
+        <li>Material más reciclado: consultar etiquetas superiores de barras</li>
+        <li>Puntos en los últimos 7 días: consultar área bajo la línea “Después”</li>
+        <li>Promedio diario (7 días): ver tendencia del gráfico “Después”</li>
+      </ul>
+    </div>
+
+    <div class="footer">Generado por UCV RECICLAJE — docs/Resultados_UCV_Reciclaje.html</div>
+  </div>
+</body>
+</html>

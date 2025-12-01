@@ -1,0 +1,95 @@
+openapi: 3.0.3
+info:
+  title: UCV Reciclaje Inteligente API
+  version: 1.0.0
+paths:
+  /api/v1/reciclaje/registrar:
+    post:
+      summary: Registrar acción de reciclaje y otorgar puntos
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: header
+          name: X-Idempotency-Key
+          schema:
+            type: string
+          required: false
+          description: Clave para evitar registros duplicados
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - usuario_id
+                - qr
+              properties:
+                usuario_id:
+                  type: integer
+                  example: 1
+                qr:
+                  type: string
+                  example: QR_PLASTICO
+                location:
+                  type: object
+                  properties:
+                    lat:
+                      type: number
+                      example: 10.491
+                    lng:
+                      type: number
+                      example: -66.891
+      responses:
+        '200':
+          description: Registro exitoso
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                    example: true
+                  puntosAsignados:
+                    type: integer
+                    example: 10
+                  usuario:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      puntos_totales:
+                        type: integer
+                        example: 120
+                  punto:
+                    type: object
+                    nullable: true
+                    properties:
+                      id:
+                        type: integer
+                        example: 2
+                      nombre:
+                        type: string
+                        example: Punto Papel UCV
+                      tipo_residuo:
+                        type: string
+                        example: papel
+                  tipo_inferido:
+                    type: string
+                    example: plastico
+        '400':
+          description: Error de validación
+        '401':
+          description: No autenticado
+        '429':
+          description: Rate limit o registro duplicado
+        '500':
+          description: Error del servidor
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
